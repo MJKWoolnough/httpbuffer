@@ -3,7 +3,7 @@
 //
 // Deprecated: Use httpencoding.New instead, and supply the httpencoding.Ztsd
 // option.
-package zstd // import "vimagination.zapto.org/httpbuffer/zstd"
+package zstd
 
 import (
 	"io"
@@ -26,7 +26,7 @@ var (
 	Compression = zstd.SpeedDefault
 
 	pool = sync.Pool{
-		New: func() interface{} {
+		New: func() any {
 			z, _ := zstd.NewWriter(nil, zstd.WithEncoderLevel(Compression))
 
 			return zstdWriter{z}

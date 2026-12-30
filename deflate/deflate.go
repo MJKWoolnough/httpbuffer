@@ -3,7 +3,7 @@
 //
 // Deprecated: Use httpencoding.New instead, and supply the httpencoding.Deflate
 // option.
-package deflate // import "vimagination.zapto.org/httpbuffer/deflate"
+package deflate
 
 import (
 	"compress/flate"
@@ -26,7 +26,7 @@ var (
 	Compression = flate.BestCompression
 
 	pool = sync.Pool{
-		New: func() interface{} {
+		New: func() any {
 			d, _ := flate.NewWriter(nil, Compression)
 			return flateWriter{d}
 		},

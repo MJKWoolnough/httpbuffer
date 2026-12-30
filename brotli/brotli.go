@@ -3,7 +3,7 @@
 //
 // Deprecated: Use httpencoding.New instead, and supply the httpencoding.Brotli
 // option.
-package brotli // import "vimagination.zapto.org/httpbuffer/brotli"
+package brotli
 
 import (
 	"io"
@@ -26,7 +26,7 @@ var (
 	Compression = brrr.BestCompression
 
 	pool = sync.Pool{
-		New: func() interface{} {
+		New: func() any {
 			b, _ := brrr.NewWriter(nil, Compression)
 
 			return brotliWriter{b}

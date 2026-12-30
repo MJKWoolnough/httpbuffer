@@ -3,7 +3,7 @@
 //
 // Deprecated: Use httpencoding.New instead, and supply the httpencoding.Gzip
 // option.
-package gzip // import "vimagination.zapto.org/httpbuffer/gzip"
+package gzip
 
 import (
 	"compress/gzip"
@@ -26,7 +26,7 @@ var (
 	Compression = gzip.BestCompression
 
 	pool = sync.Pool{
-		New: func() interface{} {
+		New: func() any {
 			g, _ := gzip.NewWriterLevel(nil, Compression)
 			return gzipWriter{g}
 		},
